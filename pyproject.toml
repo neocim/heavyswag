@@ -11,8 +11,8 @@ license = "Apache-2.0"
 license-files = ["LICENSE"]
 
 authors = [
-  {name = "Maksim TTW", email = "maksimtimetowork@gmail.com"},
-  {name = "Davlat Davydov", email = "literally_user@hotmail.com"},
+    { name = "Maksim TTW", email = "maksimtimetowork@gmail.com" },
+    { name = "Davlat Davydov", email = "literally_user@hotmail.com" },
 ]
 
 requires-python = ">=3.12"
@@ -99,7 +99,7 @@ fix = true
 [tool.ruff.lint]
 select = ["ALL"]
 ignore = [
-    "D",  # pydocstyle
+    "D",      # pydocstyle
     "S101",   # assert allowed
     "PGH003", # code error false positive
     "E721",   # direct isinstance checks
