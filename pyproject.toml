@@ -1,3 +1,10 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[tool.maturin]
+manifest-path = "src/hs_rs/Cargo.toml"
+
 [tool.uv.build-backend]
 module-root = "src"
 
