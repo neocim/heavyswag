@@ -1,8 +1,12 @@
 pub mod errors;
+pub mod method;
 
 use std::{borrow::Cow, sync::Arc};
 
-use crate::routes::errors::RouterError;
+use crate::{
+    handler::Handler,
+    routing::{errors::RouterError, method::Method},
+};
 
 pub struct Router {
     path_router: PathRouter,
@@ -15,7 +19,7 @@ impl Router {
         }
     }
 
-    pub fn route(&mut self, path: Cow<'static, str>) {}
+    pub fn route(&mut self, method: Method, path: Cow<'static, str>, handler: impl Handler) {}
 }
 
 pub struct PathRouter {
