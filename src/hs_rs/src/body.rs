@@ -5,9 +5,12 @@ use bytes::Bytes;
 use http_body_util::combinators::BoxBody;
 use http_body_util::{BodyExt, Full};
 
+// This type should be moved to another module/crate (just like axum has axum-core).
+type BoxError = Box<dyn std::error::Error + Send + Sync>;
+
 #[derive(Debug)]
 pub struct Body {
-    inner: BoxBody<Bytes, Box<dyn std::error::Error + Send + Sync>>,
+    inner: BoxBody<Bytes, BoxError>,
 }
 
 impl Body {
@@ -26,7 +29,7 @@ impl Body {
 
 impl http_body::Body for Body {
     type Data = Bytes;
-    type Error = Box<dyn std::error::Error + Send + Sync>;
+    type Error = BoxError;
 
     fn poll_frame(
         mut self: Pin<&mut Self>,
