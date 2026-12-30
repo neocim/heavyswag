@@ -23,3 +23,7 @@ pyo3 = { version = "0.30", features = ["auto-initialize"] }
 pyo3-async-runtimes = { version = "0.30", features = ["tokio-runtime"] }
 thiserror = "2.0"
 tower = "0.5"
+http = "1.6"
+http-body = "1.1"
+http-body-util = "0.1"
+bytes = "1.12"

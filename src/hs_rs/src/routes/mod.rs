@@ -8,23 +8,14 @@ pub struct Router {
     path_router: PathRouter,
 }
 
-#[derive(Clone, Copy)]
-pub struct RouteId(usize);
-
-impl RouteId {
-    fn next(&self) -> RouteId {
-        RouteId(
-            self.0
-                .checked_add(1)
-                .expect("Reached `usize::MAX` routes count"),
-        )
-    }
-}
-
 impl Router {
-    pub fn new(path_router: PathRouter) -> Self {
-        Self { path_router }
+    pub fn new() -> Self {
+        Self {
+            path_router: Default::default(),
+        }
     }
+
+    pub fn route(&mut self, path: Cow<'static, str>) {}
 }
 
 pub struct PathRouter {
@@ -36,9 +27,22 @@ impl PathRouter {
     pub fn insert(&mut self, path: Cow<'static, str>) -> Result<(), RouterError> {
         let routes = Arc::make_mut(&mut self.routes);
 
-        routes
-            .insert(path, self.current_id.next())
-            .map_err(Into::into)
+        routes.insert(path, self.current_id)?;
+
+        self.current_id.next();
+        Ok(())
+    }
+}
+
+#[derive(Clone, Copy)]
+pub struct RouteId(usize);
+
+impl RouteId {
+    fn next(&mut self) {
+        self.0 = self
+            .0
+            .checked_add(1)
+            .expect("Reached `usize::MAX` routes count");
     }
 }
 
